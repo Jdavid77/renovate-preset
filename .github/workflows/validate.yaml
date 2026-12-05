@@ -6,6 +6,18 @@ on:
   workflow_dispatch:
 
 jobs:
+  format:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The validator's image has no npx, so this runs on the runner itself
+      - name: Check formatting
+        run: npx --yes prettier@latest --check "*.json"
+
   validate:
     runs-on: ubuntu-latest
     permissions:
@@ -18,9 +30,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Check formatting
-        run: npx --yes prettier@latest --check "*.json"
 
       - name: Validate presets
         run: renovate-config-validator --strict --no-global *.json
