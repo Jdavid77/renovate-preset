@@ -1,0 +1,17 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    ":timezone(Europe/Lisbon)",
+    ":disableRateLimiting",
+    "docker:enableMajor",
+    "github>Jdavid77/renovate-preset:groups",
+    "github>Jdavid77/renovate-preset:automerge",
+    "github>Jdavid77/renovate-preset:semantic-commits",
+    "github>Jdavid77/renovate-preset:labels"
+  ],
+  "rebaseWhen": "behind-base-branch",
+  "rebaseStalePrs": true,
+  "postUpdateOptions": ["gomodTidy"]
+}
