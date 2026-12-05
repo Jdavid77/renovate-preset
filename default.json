@@ -15,7 +15,9 @@
   "rebaseWhen": "behind-base-branch",
   "minimumReleaseAge": "3 days",
   "osvVulnerabilityAlerts": true,
-  "dependencyDashboardOSVVulnerabilitySummary": "unresolved",
+  "dependencyDashboard": {
+    "osvVulnerabilitySummary": "unresolved"
+  },
   "postUpdateOptions": ["gomodTidy"],
   "lockFileMaintenance": {
     "enabled": true
