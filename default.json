@@ -6,11 +6,18 @@
     ":timezone(Europe/Lisbon)",
     ":disableRateLimiting",
     "docker:enableMajor",
+    "abandonments:recommended",
     "github>Jdavid77/renovate-preset:groups",
     "github>Jdavid77/renovate-preset:automerge",
     "github>Jdavid77/renovate-preset:semantic-commits",
     "github>Jdavid77/renovate-preset:labels"
   ],
   "rebaseWhen": "behind-base-branch",
-  "postUpdateOptions": ["gomodTidy"]
+  "minimumReleaseAge": "3 days",
+  "osvVulnerabilityAlerts": true,
+  "dependencyDashboardOSVVulnerabilitySummary": "unresolved",
+  "postUpdateOptions": ["gomodTidy"],
+  "lockFileMaintenance": {
+    "enabled": true
+  }
 }
