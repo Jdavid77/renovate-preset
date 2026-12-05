@@ -12,6 +12,5 @@
     "github>Jdavid77/renovate-preset:labels"
   ],
   "rebaseWhen": "behind-base-branch",
-  "rebaseStalePrs": true,
   "postUpdateOptions": ["gomodTidy"]
 }
